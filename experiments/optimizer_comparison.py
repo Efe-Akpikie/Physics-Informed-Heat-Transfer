@@ -1,4 +1,5 @@
-"""Compare identical initial weights and point sets across three optimizers."""
+"""Compare GD and SGD with matched initial weights, data and update budgets."""
+
 from .common import entry
 
 if __name__ == "__main__":

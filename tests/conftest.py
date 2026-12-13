@@ -1,8 +1,7 @@
 import pytest
-from src.config import Config
-from src.utils import configure_cpu
+from src.utils import configure_runtime
 
 
 @pytest.fixture(autouse=True)
-def cpu_seed():
-    configure_cpu(Config(threads=1))
+def reproducible_initialization():
+    configure_runtime(42)

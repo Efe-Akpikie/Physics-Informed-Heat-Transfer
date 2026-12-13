@@ -1,142 +1,158 @@
 # Experimental methodology
 
-## Reproducibility and artifacts
+## The research question
 
-Run commands from the repository root with Python 3.11 or newer. Configuration
-files record all point counts, loss weights, initialization, optimizer budgets,
-precision, seed and CPU thread count. No training uses accelerators.
-`torch.set_num_threads` sets the requested thread count before model creation.
-NumPy uses independently spawned RNG streams for x, t, collocation, BC/IC and
-noise. PyTorch seeds model initialization and uses deterministic algorithms.
-Exact bitwise reproduction across PyTorch versions or CPU platforms is not
-promised. Numerical metrics and timing should be compared with that context.
+Can a physics-informed neural network use a few noisy temperature measurements
+to predict temperatures throughout a rod and estimate how quickly heat spreads
+through it? Optimizer comparisons support this inverse-problem investigation.
 
-Each completed run directory contains:
+## Measurements and physical constraints
 
-| File | Contents |
-| --- | --- |
-| `report.json` | Configuration, metrics, baseline results and CPU/software metadata |
-| `metrics.csv` | Flat configuration and PINN metrics |
-| `history.csv` | Every backward objective evaluation and its trial-point losses |
-| `model.pt` | CPU weights, physical parameter and architecture; weights-only load |
-| `data.npz` | Training coordinates and targets actually used |
-| `evaluation.npz` | Independent 101×101 reference, predictions and finite differences |
+We generate observations from the analytical solution at uniformly sampled
+positions and times. Noise is independent, additive and Gaussian. Its standard
+deviation is expressed relative to the initial maximum temperature, one.
+Independent NumPy random streams generate sensor coordinates, collocation
+points, conditions and noise. Smaller observation sets are nested prefixes;
+changing their count preserves the other training sets.
 
-`results/default` is the longer demonstration. The experiment runner stores
-shared runs under configuration hashes and reuses them across studies.
-A source-code digest invalidates cached experiment runs after core changes.
-`--force` explicitly retrains selected configurations. Summary CSVs preserve
-mean, sample standard deviation and trial count. One-seed standard deviations
-are undefined and appear as missing values; the dashboard omits their error
-bars. Checkpoint files are small because the MLP has only 2,241 weights/biases.
-The provided archive is deliberately a small research dataset, not generated
-large training data. Checkpoints are for inference, not optimizer resumption.
+The inverse model receives noisy observations, boundary and initial targets,
+and unlabeled collocation coordinates. The true diffusivity and evaluation
+labels do not enter its loss. The three-hidden-layer Tanh MLP has 2,241
+parameters; positive diffusivity adds one scalar. Xavier initialization and
+a fixed seed match the initial weights in controlled comparisons.
 
-## Optimizer accounting
+## GD and SGD
 
-All training is full-batch. Adam uses learning rate 0.001 by default. L-BFGS
-uses persistent PyTorch optimizer state, history size 50, one requested
-quasi-Newton iteration per outer call, and a strong-Wolfe line search.
-The total objective includes all active loss components; a closure zeros
-gradients, recomputes the objective and calls backward. A closure can be
-evaluated multiple times per outer step. Every such backward call is counted.
+Both methods use the update $w_{k+1}=w_k-\eta\nabla\mathcal L(w_k)$, including
+the unconstrained physical parameter. There is no momentum, line search,
+adaptive scaling or optimizer-specific pretraining.
 
-History rows describe the parameter vector *at the objective evaluation*,
-before an Adam update or at an L-BFGS trial point. The final checkpoint
-is the accepted parameter vector after the final update. Thus the last
-history row may differ slightly from the final reported estimate. Gradient
-norm is the Euclidean norm over all active trainable parameter gradients.
-`optimizer_step` identifies the outer call; `phase_iteration` identifies its
-position in Adam or L-BFGS; `objective_evaluations` is the convergence axis
-that accounts for line-search work. Line-search trial histories need not be
-monotonic. Elapsed training time uses `time.perf_counter()` and includes
-optimizer creation, logging and bookkeeping, but excludes data generation,
-evaluation and artifact writing. PyTorch may take extra initialization time
-in the first optimizer call of a fresh process. That startup cost is included.
+GD evaluates all training points in every active loss component. SGD uniformly
+samples without replacement up to `batch_size` points within each category
+per update, then independently samples again at the next update. Categories
+smaller than the batch size are used completely. Each component remains a
+separate mean, preserving its weight and giving an unbiased stochastic
+estimate of the full objective. If every category fits in the batch, SGD is
+equivalent to GD. Zero-weight components are skipped.
 
-The L-BFGS stage ends on its configured limit or an unchanged parameter vector.
-An optional positive `early_stopping_loss` activates convergence-based
-stopping. Defaults leave it disabled. Zero-weight loss components are skipped
-and recorded as zero (inactive), rather than incurring unused derivative work.
+## What counts as convergence?
 
-## Studies
+At initialization, every `eval_every` updates and at the final update, we
+compute the full weighted training objective for both methods. Convergence
+is confirmed when it is at or below `convergence_loss` at
+`convergence_patience` consecutive checks. The reported convergence update
+is the confirmation update, not an interpolated crossing. A missing value
+means the criterion was not reached within the budget. With `early_stopping`
+disabled, we continue to the common budget and preserve the first confirmed
+criterion; the final loss may subsequently rise. The paper reports both.
 
-1. **Optimizers:** Adam, L-BFGS and hybrid use identical data, architecture,
-   seed and initialization. Their different evaluation budgets are reported,
-   not presented as equal-compute comparisons.
-2. **Noise:** σ ∈ {0, .01, .05, .10}; matched coordinates and standardized
-   Gaussian draws. Compare against positive analytical least squares.
-3. **Data:** N ∈ {10, 25, 50, 100}; nested observation-coordinate and noise
-   prefixes, with other point sets held fixed.
-4. **Diffusivity:** α ∈ {.05, .10, .20}, with common initial estimate .5.
-5. **Supervised control:** identical MLP and optimizer budgets, observation
-   loss only. No diffusivity recovery is reported for this control.
-6. **CPU cost:** representative thread counts and one-factor-at-a-time
-   collocation and width sweeps. See below.
+This is an operational optimization criterion. It neither uses reference
+diffusivity nor proves solution or parameter accuracy. Comparisons should
+hold threshold, patience and check intervals fixed. Different check intervals
+change the resolution and cost of convergence detection. The counter starts
+at zero before the initialization check, increments for a passing check and
+resets to zero whenever the full loss exceeds the threshold. SGD mini-batch
+loss is never used as a substitute for this full-objective criterion. A flat
+loss, small gradient norm or stable parameter trajectory is not an additional
+automatic stopping rule in this implementation.
 
-Quick mode uses 50 observations, 250 collocation, 50 boundary and 50 initial
-points, 500 Adam steps and up to 100 L-BFGS iterations. Full mode uses
-100/1000/100/100 points and 2000/500 optimizer limits. `--seeds 42 43`
-provides two independent trials of each scientific configuration. Overlapping
-trials are reused; the baseline quick inverse run participates in all relevant
-studies. The manifest records what was requested. CSVs contain only completed
-trials; interrupted configurations without a complete report are not shown.
+The reported accuracy belongs to the final saved checkpoint, whether training
+ended by early stopping or by the update budget. With fixed-budget training,
+the criterion can have been met earlier even though the final loss is above
+the threshold; this is disclosed beside the recorded outcome. Reference
+accuracy is not used to select an earlier checkpoint after the fact.
 
-## Evaluation
+## Accounting for work
 
-The evaluation field uses a 101×101 uniform grid, never supplied to training.
-Metrics are MAE, RMSE, maximum absolute error and
-$\|u_{pred}-u_{exact}\|_2/\|u_{exact}\|_2$. Diffusivity errors are absolute
-and relative to the positive true value. PDE residual MSE is evaluated at
-1,000 unseen random coordinates using the model's inferred/fixed diffusivity.
-BC and IC MSEs use independent deterministic 201-point time/spatial slices.
-Inferred residual is skipped for the observation-only control because it
-has no physical estimation procedure. Ordinary field inference is warmed
-up, then timed separately with gradients disabled.
+We count gradient updates, objective evaluations, training points processed
+and diagnostic points processed separately. The total points-processed axis
+includes both categories. Each diagnostic evaluates the complete training
+set without parameter backward. Updating the network evaluates its current
+batch and calls backward. Thus one diagnostic and one update are counted
+as objective evaluations but have different costs; point counts are not
+claimed to be floating-point operation counts.
 
-Finite differences use known true diffusivity and are a forward baseline.
-Analytical least squares uses noisy training observations to estimate
-diffusivity and predicts its associated exact field. Baseline runtimes are
-saved separately; these are not neural training runtimes. The dashboard
-displays actual completed metrics with method assumptions made explicit.
+History rows correspond to post-update full-objective checks. The
+`update_loss` and gradient norm describe the most recent update's pre-update
+batch, and are undefined/zero before the first update. This avoids confusing
+SGD's random batch loss with the common convergence objective.
 
-## CPU benchmark protocol
+Training timing uses `time.perf_counter()` after optimizer creation. It
+includes update work, diagnostics, recording predictions, progress callbacks
+and logging. Data generation, optimizer construction, evaluation and file
+writing are excluded; the visible end-to-end wait is consequently longer.
+Package versions, system load and stochastic trajectories affect reproduction.
 
-Representative counts are 1, 2, 4 and 8 threads, restricted to available
-logical cores. Baseline width is 32, depth 3, collocation count 1,000.
-Separate sweeps vary collocation count over 100/250/500/1000/2000 and width
-over 16/32/64 at one thread. Each independent trial initializes the model,
-warms up with ten Adam updates, then times 100 updates with terminal output
-disabled. Three repeats give a mean and sample standard deviation. The
-throughput includes derivative evaluation, backward, optimizer update and
-history recording. Adam has one backward objective evaluation per iteration,
-so the corresponding average evaluation cost includes that same overhead.
-Inference uses a warmed-up 10,201-point grid. No accuracy claim is made from
-these short performance trials.
+## Evaluation and animations
 
-Only matching width-32, 1,000-collocation trials get a speedup relative to
-one thread. CPU trials run sequentially to avoid oversubscription. Other
-desktop activity, frequency scaling and operating-system scheduling can
-still affect the results. Hardware and precision are recorded in benchmark
-metadata. The initial 100-iteration measurements estimate the Adam portion
-of a longer training job; L-BFGS line-search cost is variable and cannot be
-predicted from Adam timing alone.
+We compare the final field with the analytical reference on an independent
+101×101 grid. Metrics include MAE, RMSE, maximum absolute error and relative
+L2 error $\|u_{pred}-u_{exact}\|_2/\|u_{exact}\|_2$. Diffusivity errors are
+absolute and relative to its true value. Additional diagnostics use 1,000
+unseen random residual points and separate boundary/initial slices.
 
-Small MLPs can spend more time coordinating threads than doing arithmetic.
-Increasing collocation count expands derivative work, and increasing width
-increases matrix and automatic-differentiation cost. Reducing threads and
-logging, or using quick-mode datasets, can help. Aggressive point reduction
-may compromise enforcement between training points. Float64 is configurable
-but float32 remains the default. No reduced-precision computation is used.
+The grid covers the training domain, so it assesses reconstruction within that
+domain rather than extrapolation. It provides clean reference temperatures,
+not noisy sensor readings. For predictions $\widehat u_j$, reference values
+$u_j^*$ and errors $e_j=\widehat u_j-u_j^*$, MAE averages $|e_j|$, RMSE is the
+square root of the mean $e_j^2$, and maximum absolute error is $\max_j|e_j|$.
+Relative L2 is a ratio of whole-field norms, not a mean of pointwise relative
+errors; this avoids dividing by zero at zero-temperature endpoints. Its
+displayed percentage is 100 times the ratio. These metrics differ from the
+weighted training objective, which also contains physics, conditions and
+noisy-observation disagreement.
 
-## Scope of conclusions
+For inverse runs, the final coefficient is
+$\widehat\alpha=\operatorname{softplus}(\rho_{final})$, with absolute error
+$|\widehat\alpha-\alpha_{true}|$ and relative error
+$|\widehat\alpha-\alpha_{true}|/\alpha_{true}$. True diffusivity is revealed for
+this calculation only after training. A forward solve has a known coefficient;
+the observation-only control has no diffusivity-estimation procedure. Their
+outputs are not presented as recovered inverse parameters.
 
-This is a smooth, well-specified, low-dimensional manufactured problem.
-Conventional methods have a strong structural advantage and may be both
-faster and more accurate. Physics-informed learning is still of interest
-when observations are sparse and governing differential equations are
-available without a closed-form solution. That motivation is not evidence
-of superiority on arbitrary inverse problems. Two seeds provide only a
-limited view of variability. Full-budget noise/data sweeps and real-world
-experiments are not implied by the quick results. See `results/RESULTS.md`
-for the precise executed configurations and measured outcomes.
+Residual assessment uses the model's estimated or fixed coefficient at 1,000
+fresh random interior coordinates. Boundary MSE uses both endpoints at 201
+times (402 predictions); initial MSE uses 201 spatial positions at time zero.
+Parameters are unchanged during these checks. Input differentiation remains
+enabled only where the equation residual requires it. Low residual does not
+prove an accurate coefficient or agreement with the initial condition and
+measurements, so it is interpreted alongside the field and parameter errors.
+
+Ordinary dense-grid inference disables gradient recording. Inference timing is
+measured after a small prediction warm-up and separately from training time.
+Neither these post-training diagnostics nor their reference labels determine
+the stopping decision.
+
+Heat-flow animation advances physical time in the completed field. Training
+animation instead advances recorded model updates on a fixed 41×31 grid.
+Every frame contains a prediction actually recorded during that trial, with
+a fixed scale across frames. Neither animation trains the model or invents
+intermediate optimization states.
+
+## Controlled studies and repeated seeds
+
+Noise, sensor count, initial estimate, diffusivity, learning rate and mini-batch
+studies vary one factor at a time. GD/SGD comparisons preserve data and initial
+weights when seeds match. The supervised control has the same MLP and sees
+only observation labels; it has no diffusivity estimation procedure.
+
+Compare update counts, elapsed time and processed points alongside final
+accuracy. Selected runs that also differ in other settings are identified in
+the paper. Repeated-trial summaries group matching configurations across seeds
+and use the sample standard deviation. One trial cannot estimate variability.
+Small seed counts support only limited conclusions.
+
+## Saved records and interpretation
+
+Every completed run contains `report.json`, `metrics.csv`, `history.csv`,
+`model.pt`, `data.npz`, `evaluation.npz` and `replay.npz`. A report is written
+only after completion. Interactive submissions get new directories so they
+preserve prior trials; CLI studies reuse configuration-and-source signatures.
+Only schema-version-two GD/SGD records under `results/research/` appear in
+the research page. Earlier records are historical, with their original labels.
+
+Conventional comparisons explicitly distinguish known-diffusivity finite
+differences from analytical parameter fitting. This smooth one-dimensional
+problem favors both methods. Real-world robustness, uncertain equations,
+non-Gaussian sensors and arbitrary-diffusivity surrogates are outside the
+claims of this study.

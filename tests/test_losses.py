@@ -7,9 +7,9 @@ from src.model import HeatPINN
 
 def test_known_derivatives():
     points = torch.rand(9, 2, dtype=torch.float64)
-    ut, uxx = derivatives(lambda p: p[:, :1]**3 + p[:, 1:]**2, points)
-    torch.testing.assert_close(ut, 2*points[:, 1:])
-    torch.testing.assert_close(uxx, 6*points[:, :1])
+    ut, uxx = derivatives(lambda p: p[:, :1] ** 3 + p[:, 1:] ** 2, points)
+    torch.testing.assert_close(ut, 2 * points[:, 1:])
+    torch.testing.assert_close(uxx, 6 * points[:, :1])
 
 
 def test_losses_and_alpha_gradient():

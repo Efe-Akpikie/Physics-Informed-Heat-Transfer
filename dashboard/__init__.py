@@ -1,1 +1,1 @@
-"""Read-only Streamlit views over saved CPU experiment artifacts."""
+"""An interactive research note on reconstructing heat transfer."""

@@ -1,1 +1,1 @@
-"""CPU physics-informed learning for the dimensionless heat equation."""
+"""Physics-informed learning for the dimensionless heat equation."""

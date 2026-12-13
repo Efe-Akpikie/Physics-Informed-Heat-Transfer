@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "physics-informed-heat-transfer"
 version = "0.1.0"
-description = "Reproducible CPU PINNs for forward and inverse one-dimensional heat transfer"
+description = "An interactive research study of physics-informed inverse heat transfer"
 requires-python = ">=3.11"
 dynamic = ["dependencies"]
 

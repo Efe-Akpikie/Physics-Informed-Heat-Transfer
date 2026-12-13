@@ -1,0 +1,28 @@
+{
+  "true_alpha": 0.1,
+  "initial_alpha": 0.5,
+  "observations": 50,
+  "collocation": 250,
+  "boundary": 50,
+  "initial": 50,
+  "noise": 0.01,
+  "seed": 42,
+  "width": 32,
+  "depth": 3,
+  "problem": "inverse",
+  "precision": "float32",
+  "strategy": "gd",
+  "learning_rate": 0.01,
+  "iterations": 12000,
+  "batch_size": 32,
+  "eval_every": 200,
+  "convergence_loss": 0.001,
+  "convergence_patience": 3,
+  "early_stopping": false,
+  "weights": {
+    "pde": 1.0,
+    "bc": 1.0,
+    "ic": 1.0,
+    "data": 1.0
+  }
+}

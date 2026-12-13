@@ -1,4 +1,5 @@
 """Conventional solvers exploiting the structure of this simple problem."""
+
 import math
 import numpy as np
 from scipy.optimize import least_squares
@@ -24,16 +25,17 @@ def finite_difference(alpha: float, nx: int = 101, nt: int | None = None):
     u = np.zeros((nt, nx))
     u[0, 1:-1] = np.sin(np.pi * x[1:-1])
     for j in range(nt - 1):
-        u[j + 1, 1:-1] = u[j, 1:-1] + r * (u[j, 2:] - 2*u[j, 1:-1] + u[j, :-2])
+        u[j + 1, 1:-1] = u[j, 1:-1] + r * (u[j, 2:] - 2 * u[j, 1:-1] + u[j, :-2])
     return x, t, u
 
 
-def estimate_diffusivity(points: np.ndarray, values: np.ndarray,
-                         initial_alpha: float = 0.5) -> float:
+def estimate_diffusivity(points: np.ndarray, values: np.ndarray, initial_alpha: float = 0.5) -> float:
     """Positive nonlinear least squares using the closed-form solution."""
-    result = least_squares(lambda a: (exact(points[:, :1], points[:, 1:], a[0])
-                                      - values.reshape(-1, 1)).ravel(),
-                           [initial_alpha], bounds=(1e-10, np.inf))
+    result = least_squares(
+        lambda a: (exact(points[:, :1], points[:, 1:], a[0]) - values.reshape(-1, 1)).ravel(),
+        [initial_alpha],
+        bounds=(1e-10, np.inf),
+    )
     if not result.success:
         raise RuntimeError(result.message)
     return float(result.x[0])

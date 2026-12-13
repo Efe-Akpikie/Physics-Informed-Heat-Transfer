@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 50,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.01,
+    "seed": 42,
+    "width": 32,
+    "depth": 3,
+    "problem": "inverse",
+    "precision": "float32",
+    "strategy": "sgd",
+    "learning_rate": 0.01,
+    "iterations": 12000,
+    "batch_size": 32,
+    "eval_every": 200,
+    "convergence_loss": 0.001,
+    "convergence_patience": 3,
+    "early_stopping": false,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.005092817910367369,
+    "rmse": 0.006923590894538623,
+    "relative_l2": 0.01487597392604598,
+    "max_absolute_error": 0.03517773747444153,
+    "inference_seconds": 0.014457500001299195,
+    "alpha": 0.09597378969192505,
+    "alpha_absolute_error": 0.004026210308074957,
+    "alpha_relative_error": 0.04026210308074957,
+    "pde_residual_mse": 0.00091512780636549,
+    "boundary_mse": 0.00023758872703183442,
+    "initial_mse": 0.00013476007512763398,
+    "training_seconds": 132.61992979999923,
+    "optimizer_steps": 12000,
+    "objective_evaluations": 12061,
+    "diagnostic_evaluations": 61,
+    "training_points_processed": 1536000,
+    "diagnostic_points_processed": 24400,
+    "points_processed": 1560400,
+    "converged": false,
+    "convergence_step": null,
+    "convergence_seconds": null,
+    "stopping_reason": "update budget reached"
+  },
+  "least_squares": {
+    "alpha": 0.09954033214542152,
+    "alpha_absolute_error": 0.00045966785457848824,
+    "alpha_relative_error": 0.0045966785457848824,
+    "mae": 0.0007603389501859158,
+    "rmse": 0.0009160878991443118,
+    "relative_l2": 0.0019682993852780423,
+    "max_absolute_error": 0.0016947198611969028,
+    "estimation_seconds": 0.005623899996862747
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.033014400003594346
+  },
+  "schema_version": 2
+}

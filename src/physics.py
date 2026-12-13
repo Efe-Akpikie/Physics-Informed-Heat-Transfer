@@ -1,4 +1,5 @@
 """Analytical reference solution; works with NumPy arrays and torch tensors."""
+
 import math
 import numpy as np
 import torch
