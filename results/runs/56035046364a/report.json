@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.2,
+    "initial_alpha": 0.5,
+    "observations": 50,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.01,
+    "seed": 42,
+    "width": 32,
+    "depth": 3,
+    "strategy": "hybrid",
+    "problem": "inverse",
+    "adam_lr": 0.001,
+    "adam_iterations": 500,
+    "lbfgs_iterations": 100,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.005600207946273407,
+    "rmse": 0.006505966992379389,
+    "relative_l2": 0.018455322979267972,
+    "max_absolute_error": 0.02429310977458954,
+    "inference_seconds": 0.012000400005490519,
+    "alpha": 0.19743597507476807,
+    "alpha_absolute_error": 0.0025640249252319447,
+    "alpha_relative_error": 0.012820124626159723,
+    "pde_residual_mse": 0.00023558581597171724,
+    "boundary_mse": 0.00010621145338518545,
+    "initial_mse": 2.636040798116957e-05,
+    "training_seconds": 9.863062400007038,
+    "optimizer_steps": 600,
+    "objective_evaluations": 708
+  },
+  "least_squares": {
+    "alpha": 0.1988886769629652,
+    "alpha_absolute_error": 0.001111323037034817,
+    "alpha_relative_error": 0.005556615185174085,
+    "mae": 0.001038761783570262,
+    "rmse": 0.0012083701389294674,
+    "relative_l2": 0.0034277550468005476,
+    "max_absolute_error": 0.0020498467318380564,
+    "estimation_seconds": 0.004629100003512576
+  },
+  "finite_difference": {
+    "mae": 3.06635968674412e-05,
+    "rmse": 3.5667460218195004e-05,
+    "relative_l2": 0.00010117704239016451,
+    "max_absolute_error": 6.052330883515866e-05,
+    "solve_seconds": 0.06453029999102
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}

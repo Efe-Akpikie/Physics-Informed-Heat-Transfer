@@ -1,0 +1,18 @@
+{
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 8
+  },
+  "iterations": 100,
+  "repeats": 3,
+  "warmup": 10,
+  "timing": "Adam objective/backward/update + history recording",
+  "design": "one factor at a time; independent reinitialization per repeat; no full convergence claims",
+  "default_adam_seconds_estimate": 72.45850399999958
+}

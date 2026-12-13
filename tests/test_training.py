@@ -9,10 +9,11 @@ from src.train import train_config
 from src.utils import save_checkpoint, load_checkpoint
 
 
-@pytest.mark.parametrize('strategy', ['adam', 'lbfgs', 'hybrid'])
-def test_short_run_and_checkpoint(strategy, tmp_path):
+@pytest.mark.parametrize('strategy,precision', [('adam', 'float32'), ('lbfgs', 'float32'),
+                                              ('hybrid', 'float32'), ('hybrid', 'float64')])
+def test_short_run_and_checkpoint(strategy, precision, tmp_path):
     config = Config(strategy=strategy, collocation=12, observations=8, boundary=8,
-                    initial=8, adam_iterations=3, lbfgs_iterations=3, threads=1)
+                    initial=8, adam_iterations=3, lbfgs_iterations=3, threads=1, precision=precision)
     model, data, history, timing = train_config(config, verbose=False)
     assert np.isfinite(history['total']).all()
     assert timing['objective_evaluations'] == len(history)

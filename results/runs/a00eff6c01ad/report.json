@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 50,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.01,
+    "seed": 42,
+    "width": 32,
+    "depth": 3,
+    "strategy": "hybrid",
+    "problem": "inverse",
+    "adam_lr": 0.001,
+    "adam_iterations": 500,
+    "lbfgs_iterations": 100,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.003587741658848161,
+    "rmse": 0.004346875723776758,
+    "relative_l2": 0.009339663609771153,
+    "max_absolute_error": 0.018302693963050887,
+    "inference_seconds": 0.012230399996042252,
+    "alpha": 0.09869467467069626,
+    "alpha_absolute_error": 0.001305325329303747,
+    "alpha_relative_error": 0.01305325329303747,
+    "pde_residual_mse": 0.00010374612611485645,
+    "boundary_mse": 5.8623612858355045e-05,
+    "initial_mse": 1.8236022482279083e-05,
+    "training_seconds": 10.110498800000641,
+    "optimizer_steps": 600,
+    "objective_evaluations": 704
+  },
+  "least_squares": {
+    "alpha": 0.09954033214542152,
+    "alpha_absolute_error": 0.00045966785457848824,
+    "alpha_relative_error": 0.0045966785457848824,
+    "mae": 0.0007603389501859158,
+    "rmse": 0.0009160878991443118,
+    "relative_l2": 0.0019682993852780423,
+    "max_absolute_error": 0.0016947198611969028,
+    "estimation_seconds": 0.01021779999427963
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.028940500007593073
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 10,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.01,
+    "seed": 42,
+    "width": 32,
+    "depth": 3,
+    "strategy": "hybrid",
+    "problem": "inverse",
+    "adam_lr": 0.001,
+    "adam_iterations": 500,
+    "lbfgs_iterations": 100,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.0035460518547998504,
+    "rmse": 0.004790979723490669,
+    "relative_l2": 0.010293862033801105,
+    "max_absolute_error": 0.031364962458610535,
+    "inference_seconds": 0.01493379999010358,
+    "alpha": 0.10197318345308304,
+    "alpha_absolute_error": 0.0019731834530830328,
+    "alpha_relative_error": 0.019731834530830328,
+    "pde_residual_mse": 0.00013773154933005571,
+    "boundary_mse": 7.655764784431085e-05,
+    "initial_mse": 2.193200118021781e-05,
+    "training_seconds": 9.801477500004694,
+    "optimizer_steps": 600,
+    "objective_evaluations": 707
+  },
+  "least_squares": {
+    "alpha": 0.10305645515774657,
+    "alpha_absolute_error": 0.0030564551577465654,
+    "alpha_relative_error": 0.030564551577465654,
+    "mae": 0.005002467764681075,
+    "rmse": 0.0060214049692801,
+    "relative_l2": 0.012937544214495871,
+    "max_absolute_error": 0.011075218502562378,
+    "estimation_seconds": 0.006332100005238317
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.029587799988803454
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}

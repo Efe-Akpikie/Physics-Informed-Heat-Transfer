@@ -15,8 +15,13 @@ def render(runs):
         choices = [r for r in runs if str(r['folder']) in folders]
         st.dataframe(frame[['strategy', 'seed', 'training_seconds', 'optimizer_steps', 'objective_evaluations',
                                 'relative_l2', 'alpha_relative_error']], hide_index=True, width='stretch')
-        show_plot(px.bar(frame, x='strategy', y='training_seconds', color='strategy', title='Measured training runtime'), 'opt_runtime')
-        show_plot(px.bar(frame, x='strategy', y='objective_evaluations', color='strategy', title='Backward objective evaluations'), 'opt_evals')
+        summary = frame.groupby('strategy')[['training_seconds', 'objective_evaluations']].agg(['mean', 'std'])
+        summary.columns = ['_'.join(c) for c in summary.columns]
+        summary = summary.reset_index()
+        show_plot(px.bar(summary, x='strategy', y='training_seconds_mean', error_y='training_seconds_std',
+                         color='strategy', title='Training runtime: mean ± seed SD'), 'opt_runtime')
+        show_plot(px.bar(summary, x='strategy', y='objective_evaluations_mean', error_y='objective_evaluations_std',
+                         color='strategy', title='Backward objective evaluations: mean ± seed SD'), 'opt_evals')
     else:
         st.info('Run `python -m experiments.optimizer_comparison` for matched optimizer comparisons.')
     if choices:

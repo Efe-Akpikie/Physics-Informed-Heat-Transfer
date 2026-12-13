@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 50,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.01,
+    "seed": 43,
+    "width": 32,
+    "depth": 3,
+    "strategy": "adam",
+    "problem": "inverse",
+    "adam_lr": 0.001,
+    "adam_iterations": 500,
+    "lbfgs_iterations": 100,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.16452754419687254,
+    "rmse": 0.18803454741113337,
+    "relative_l2": 0.4040095764020842,
+    "max_absolute_error": 0.30565381996008945,
+    "inference_seconds": 0.012046600008034147,
+    "alpha": 0.34139207005500793,
+    "alpha_absolute_error": 0.24139207005500793,
+    "alpha_relative_error": 2.4139207005500793,
+    "pde_residual_mse": 0.012194500304758549,
+    "boundary_mse": 0.01798228546977043,
+    "initial_mse": 0.02088537286648217,
+    "training_seconds": 7.148389900001348,
+    "optimizer_steps": 500,
+    "objective_evaluations": 500
+  },
+  "least_squares": {
+    "alpha": 0.10104663481722868,
+    "alpha_absolute_error": 0.0010466348172286782,
+    "alpha_relative_error": 0.010466348172286782,
+    "mae": 0.0017233984044081074,
+    "rmse": 0.0020755649290452247,
+    "relative_l2": 0.004459542777238251,
+    "max_absolute_error": 0.003830207285505871,
+    "estimation_seconds": 0.005727999989176169
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.03101069999684114
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}

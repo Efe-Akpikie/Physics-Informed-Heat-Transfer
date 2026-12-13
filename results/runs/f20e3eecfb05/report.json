@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 50,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.1,
+    "seed": 42,
+    "width": 32,
+    "depth": 3,
+    "strategy": "hybrid",
+    "problem": "inverse",
+    "adam_lr": 0.001,
+    "adam_iterations": 500,
+    "lbfgs_iterations": 100,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.00994758928570245,
+    "rmse": 0.011783196790600425,
+    "relative_l2": 0.025317285624242732,
+    "max_absolute_error": 0.034349046647548676,
+    "inference_seconds": 0.011852600000565872,
+    "alpha": 0.09429994970560074,
+    "alpha_absolute_error": 0.005700050294399267,
+    "alpha_relative_error": 0.05700050294399267,
+    "pde_residual_mse": 0.0002053759089903906,
+    "boundary_mse": 0.00017552878125570714,
+    "initial_mse": 2.7965705598941838e-05,
+    "training_seconds": 9.838880499999505,
+    "optimizer_steps": 600,
+    "objective_evaluations": 703
+  },
+  "least_squares": {
+    "alpha": 0.09552889843557512,
+    "alpha_absolute_error": 0.004471101564424887,
+    "alpha_relative_error": 0.04471101564424887,
+    "mae": 0.007486092973389884,
+    "rmse": 0.009029613421941132,
+    "relative_l2": 0.01940095766389476,
+    "max_absolute_error": 0.016815133459098852,
+    "estimation_seconds": 0.005492600001161918
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.028444199997466058
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}

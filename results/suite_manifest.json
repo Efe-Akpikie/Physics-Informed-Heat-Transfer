@@ -1,0 +1,15 @@
+{
+  "mode": "quick",
+  "seeds": [
+    42,
+    43
+  ],
+  "experiments": [
+    "optimizer_comparison",
+    "noise_sensitivity",
+    "data_efficiency",
+    "diffusivity_recovery",
+    "supervised_comparison"
+  ],
+  "note": "Only completed trials appear in CSVs; standard deviations require >=2 seeds."
+}

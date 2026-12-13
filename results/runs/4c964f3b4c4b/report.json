@@ -1,0 +1,68 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 50,
+    "collocation": 250,
+    "boundary": 50,
+    "initial": 50,
+    "noise": 0.01,
+    "seed": 43,
+    "width": 32,
+    "depth": 3,
+    "strategy": "hybrid",
+    "problem": "supervised",
+    "adam_lr": 0.001,
+    "adam_iterations": 500,
+    "lbfgs_iterations": 100,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.004161178763250415,
+    "rmse": 0.005199077468745952,
+    "relative_l2": 0.0111706976975727,
+    "max_absolute_error": 0.0206509056079624,
+    "inference_seconds": 0.004928099995595403,
+    "boundary_mse": 3.8167268940014765e-05,
+    "initial_mse": 0.00012932402283571742,
+    "training_seconds": 1.021062100000563,
+    "optimizer_steps": 600,
+    "objective_evaluations": 708
+  },
+  "least_squares": {
+    "alpha": 0.10104663481722868,
+    "alpha_absolute_error": 0.0010466348172286782,
+    "alpha_relative_error": 0.010466348172286782,
+    "mae": 0.0017233984044081074,
+    "rmse": 0.0020755649290452247,
+    "relative_l2": 0.004459542777238251,
+    "max_absolute_error": 0.003830207285505871,
+    "estimation_seconds": 0.0018514999974286184
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.011803400004282594
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}

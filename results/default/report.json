@@ -1,0 +1,72 @@
+{
+  "config": {
+    "true_alpha": 0.1,
+    "initial_alpha": 0.5,
+    "observations": 100,
+    "collocation": 1000,
+    "boundary": 100,
+    "initial": 100,
+    "noise": 0.01,
+    "seed": 42,
+    "width": 32,
+    "depth": 3,
+    "strategy": "hybrid",
+    "problem": "inverse",
+    "adam_lr": 0.001,
+    "adam_iterations": 2000,
+    "lbfgs_iterations": 500,
+    "threads": 1,
+    "precision": "float32",
+    "log_every": 100,
+    "early_stopping_loss": 0.0,
+    "weights": {
+      "pde": 1.0,
+      "bc": 1.0,
+      "ic": 1.0,
+      "data": 1.0
+    }
+  },
+  "metrics": {
+    "mae": 0.001250127135847526,
+    "rmse": 0.0014484002348900276,
+    "relative_l2": 0.003112021558884833,
+    "max_absolute_error": 0.004488111473619938,
+    "inference_seconds": 0.013493199992808513,
+    "alpha": 0.09922882914543152,
+    "alpha_absolute_error": 0.000771170854568487,
+    "alpha_relative_error": 0.00771170854568487,
+    "pde_residual_mse": 3.168964667565888e-06,
+    "boundary_mse": 1.7282638964388752e-06,
+    "initial_mse": 9.833413613757321e-07,
+    "training_seconds": 60.202292399990256,
+    "optimizer_steps": 2400,
+    "objective_evaluations": 2834
+  },
+  "least_squares": {
+    "alpha": 0.09934131785376576,
+    "alpha_absolute_error": 0.0006586821462342407,
+    "alpha_relative_error": 0.006586821462342407,
+    "mae": 0.0010901844702150664,
+    "rmse": 0.0013135714034881,
+    "relative_l2": 0.002822329372999552,
+    "max_absolute_error": 0.002430841200186662,
+    "estimation_seconds": 0.006595200000447221
+  },
+  "finite_difference": {
+    "mae": 2.717702237798743e-05,
+    "rmse": 3.2739720593186594e-05,
+    "relative_l2": 7.034431082206939e-05,
+    "max_absolute_error": 6.051956893549093e-05,
+    "solve_seconds": 0.02821639999456238
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cores": 12,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 1
+  }
+}
