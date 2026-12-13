@@ -632,6 +632,10 @@ def render() -> None:
         '<p class="eyebrow">AN INTERACTIVE RESEARCH NOTE · INVERSE HEAT TRANSFER</p>', unsafe_allow_html=True
     )
     st.title("Learning how heat moves")
+    st.caption(
+        "By **Efe Akpikie** · "
+        "[View source on GitHub](https://github.com/efe-akpikie/physics-informed-heat-transfer)"
+    )
     st.markdown(
         '<p class="research-question">Can a physics-informed neural network use a few noisy '
         "temperature measurements to predict temperatures throughout a rod and estimate how "
